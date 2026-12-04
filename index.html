@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SARVAGYA AI</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #101522;
+      color: white;
+    }
+    header {
+      padding: 20px;
+      background: #19243a;
+      border-bottom: 1px solid #34415b;
+    }
+    header h1 {
+      margin: 0;
+      color: #7dd3fc;
+      letter-spacing: 2px;
+    }
+    header p { color: #aab8cc; margin-bottom: 0; }
+    main {
+      max-width: 800px;
+      margin: auto;
+      padding: 20px;
+    }
+    #chat {
+      height: 55vh;
+      min-height: 300px;
+      overflow-y: auto;
+      padding: 15px;
+      background: #182235;
+      border-radius: 14px;
+    }
+    .message {
+      padding: 12px 15px;
+      margin: 12px 0;
+      border-radius: 12px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+    .user { background: #245b83; margin-left: 12%; }
+    .ai { background: #29364d; margin-right: 12%; }
+    .controls {
+      display: flex;
+      gap: 8px;
+      margin-top: 15px;
+    }
+    input {
+      min-width: 0;
+      flex: 1;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid #52627c;
+      background: #202d42;
+      color: white;
+      font-size: 16px;
+    }
+    button {
+      padding: 12px 15px;
+      border: 0;
+      border-radius: 10px;
+      background: #168ac0;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:active { opacity: .7; }
+    .note {
+      color: #aab8cc;
+      font-size: 13px;
+      margin-top: 18px;
+    }
+    @media(max-width: 500px) {
+      .controls { flex-wrap: wrap; }
+      input { flex-basis: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>SARVAGYA AI</h1>
+    <p>Your personal AI assistant</p>
+  </header>
+
+  <main>
+    <div id="chat">
+      <div class="message ai">
+        Hello! I am SARVAGYA.
+
+        My journey begins here. My AI intelligence is
+        still being connected. What shall we build together?
+      </div>
+    </div>
+
+    <div class="controls">
+      <input id="question" placeholder="Ask SARVAGYA anything...">
+      <button onclick="sendMessage()">Send</button>
+      <button onclick="startVoice()">🎙️</button>
+    </div>
+
+    <p class="note" id="status">
+      First version • AI connection coming next
+    </p>
+  </main>
+
+  <script>
+    const chat = document.getElementById("chat");
+    const input = document.getElementById("question");
+    const statusText = document.getElementById("status");
+
+    function addMessage(text, type) {
+      const message = document.createElement("div");
+      message.className = "message " + type;
+      message.textContent = text;
+      chat.appendChild(message);
+      chat.scrollTop = chat.scrollHeight;
+      return message;
+    }
+
+    function sendMessage() {
+      const question = input.value.trim();
+      if (!question) return;
+
+      addMessage(question, "user");
+      input.value = "";
+
+      const answer =
+        "I received your message! My secure AI brain has not been connected yet. That will be our next major step.";
+
+      addMessage(answer, "ai");
+    }
+
+    input.addEventListener("keydown", function(event) {
+      if (event.key === "Enter") sendMessage();
+    });
+
+    function startVoice() {
+      const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+      if (!SpeechRecognition) {
+        statusText.textContent =
+          "Voice recognition is not supported in this browser.";
+        return;
+      }
+
+      const recognition = new SpeechRecognition();
+      recognition.lang = "en-IN";
+      recognition.onstart = () => {
+        statusText.textContent = "Listening...";
+      };
+      recognition.onresult = (event) => {
+        input.value = event.results[0][0].transcript;
+        statusText.textContent = "Voice captured. Tap Send.";
+      };
+      recognition.onerror = () => {
+        statusText.textContent = "Voice input could not start.";
+      };
+      recognition.start();
+    }
+  </script>
+</body>
+</html>
