@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -119,6 +118,9 @@
       message.className = "message " + type;
       message.textContent = text;
       chat.appendChild(message);
+      const saved = JSON.parse(localStorage.getItem("sarvagyaMessages") || "[]");
+saved.push({ text: text, type: type });
+localStorage.setItem("sarvagyaMessages", JSON.stringify(saved));
       chat.scrollTop = chat.scrollHeight;
       return message;
     }
