@@ -1,172 +1,380 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SARVAGYA AI</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #101522;
-      color: white;
-    }
-    header {
-      padding: 20px;
-      background: #19243a;
-      border-bottom: 1px solid #34415b;
-    }
-    header h1 {
-      margin: 0;
-      color: #7dd3fc;
-      letter-spacing: 2px;
-    }
-    header p { color: #aab8cc; margin-bottom: 0; }
-    main {
-      max-width: 800px;
-      margin: auto;
-      padding: 20px;
-    }
-    #chat {
-      height: 55vh;
-      min-height: 300px;
-      overflow-y: auto;
-      padding: 15px;
-      background: #182235;
-      border-radius: 14px;
-    }
-    .message {
-      padding: 12px 15px;
-      margin: 12px 0;
-      border-radius: 12px;
-      line-height: 1.5;
-      white-space: pre-wrap;
-    }
-    .user { background: #245b83; margin-left: 12%; }
-    .ai { background: #29364d; margin-right: 12%; }
-    .controls {
-      display: flex;
-      gap: 8px;
-      margin-top: 15px;
-    }
-    input {
-      min-width: 0;
-      flex: 1;
-      padding: 14px;
-      border-radius: 10px;
-      border: 1px solid #52627c;
-      background: #202d42;
-      color: white;
-      font-size: 16px;
-    }
-    button {
-      padding: 12px 15px;
-      border: 0;
-      border-radius: 10px;
-      background: #168ac0;
-      color: white;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    button:active { opacity: .7; }
-    .note {
-      color: #aab8cc;
-      font-size: 13px;
-      margin-top: 18px;
-    }
-    @media(max-width: 500px) {
-      .controls { flex-wrap: wrap; }
-      input { flex-basis: 100%; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>SARVAGYA AI</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080d19;color:#edf2ff;
+ font-family:Arial,sans-serif;min-height:100vh;
+ display:flex;flex-direction:column
+}
+header{
+ padding:17px 20px;border-bottom:1px solid #202a3d;
+ display:flex;align-items:center;justify-content:space-between;
+ background:#0c1322
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+ width:43px;height:43px;border-radius:14px;
+ background:linear-gradient(135deg,#477cff,#9b65ef);
+ display:grid;place-items:center;font-size:23px;font-weight:bold
+}
+h1{font-size:19px;margin:0;letter-spacing:1px}
+.subtitle{font-size:11px;color:#8c9bb6;margin-top:4px}
+.status{font-size:11px;color:#ffca72}
+main{
+ width:100%;max-width:850px;margin:auto;flex:1;
+ display:flex;flex-direction:column;padding:22px 16px;
+ min-height:0
+}
+.welcome{text-align:center;margin:auto 0 25px}
+.welcome .symbol{font-size:45px;margin-bottom:12px}
+.welcome h2{font-size:27px;margin:8px}
+.welcome p{color:#98a8c3;font-size:14px;line-height:1.6}
+.suggestions{
+ display:flex;gap:9px;justify-content:center;
+ flex-wrap:wrap;margin-top:20px
+}
+.suggestions button{
+ background:#141e31;border:1px solid #293751;
+ color:#c8d6ef;padding:10px 13px;border-radius:20px;
+ cursor:pointer;font-size:12px
+}
+#chat{
+ display:flex;flex-direction:column;gap:17px;
+ overflow-y:auto;flex:1;padding:5px 0 20px
+}
+.message{display:flex;gap:10px;max-width:90%}
+.message.user{align-self:flex-end;flex-direction:row-reverse}
+.avatar{
+ width:31px;height:31px;flex-shrink:0;border-radius:50%;
+ display:grid;place-items:center;background:#263b65;font-size:13px
+}
+.user .avatar{background:#4a4381}
+.bubble{
+ background:#151f31;padding:13px 15px;border-radius:15px;
+ font-size:14px;line-height:1.65;overflow-wrap:anywhere;
+ white-space:pre-wrap
+}
+.user .bubble{background:#263c69}
+.composer{
+ background:#111a2b;border:1px solid #293751;
+ border-radius:18px;padding:10px;display:flex;
+ align-items:flex-end;gap:9px
+}
+textarea{
+ flex:1;resize:none;min-height:42px;max-height:120px;
+ background:transparent;border:0;outline:none;
+ color:white;font:14px Arial;padding:12px
+}
+textarea::placeholder{color:#71819e}
+.action{
+ border:0;border-radius:12px;width:43px;height:43px;
+ cursor:pointer;background:#263650;color:white;font-size:18px
+}
+#send{background:linear-gradient(135deg,#477cff,#805ce8)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.note{text-align:center;color:#687995;font-size:10px;margin:10px}
+footer{padding:0 16px 15px}
+.toolbar{
+ display:flex;justify-content:space-between;
+ max-width:850px;margin:0 auto 9px
+}
+.toolbar button{
+ background:transparent;border:0;color:#8c9bb6;
+ font-size:12px;padding:7px;cursor:pointer
+}
+.typing{color:#91a5ca;font-size:13px;padding:8px}
+@media(max-width:500px){
+ main{padding:15px 11px}
+ .welcome h2{font-size:23px}
+ .message{max-width:96%}
+}
+</style>
 </head>
+
 <body>
-  <header>
-    <h1>SARVAGYA AI</h1>
-    <p>Your personal AI assistant</p>
-  </header>
 
-  <main>
-    <div id="chat">
-      <div class="message ai">
-        Hello! I am SARVAGYA.
+<header>
+ <div class="brand">
+  <div class="logo">स</div>
+  <div>
+   <h1>SARVAGYA AI</h1>
+   <div class="subtitle">YOUR PERSONAL AI ASSISTANT</div>
+  </div>
+ </div>
+ <div class="status" id="status">● Backend not connected</div>
+</header>
 
-        My journey begins here. My AI intelligence is
-        still being connected. What shall we build together?
-      </div>
-    </div>
+<main>
+ <div class="welcome" id="welcome">
+  <div class="symbol">✦</div>
+  <h2>Welcome to SARVAGYA AI</h2>
+  <p>Your personal assistant for knowledge, reasoning and discovery.</p>
+  <div class="suggestions">
+   <button onclick="suggest('Explain quantum physics simply')">Explain something</button>
+   <button onclick="suggest('Give me an interesting science fact')">Science facts</button>
+   <button onclick="suggest('Help me plan a project')">Project ideas</button>
+  </div>
+ </div>
 
-    <div class="controls">
-      <input id="question" placeholder="Ask SARVAGYA anything...">
-      <button onclick="sendMessage()">Send</button>
-      <button onclick="startVoice()">🎙️</button>
-    </div>
+ <div id="chat"></div>
+ <div id="typing" class="typing" hidden>SARVAGYA is thinking...</div>
 
-    <p class="note" id="status">
-      First version • AI connection coming next
-    </p>
-  </main>
+ <div class="composer">
+  <button class="action" id="mic" title="Voice input">🎙</button>
+  <textarea id="input" placeholder="Ask SARVAGYA anything..." rows="1"></textarea>
+  <button class="action" id="send" title="Send message">➤</button>
+ </div>
+ <div class="note">SARVAGYA AI can make mistakes. Verify important information.</div>
+</main>
 
-  <script>
-    const chat = document.getElementById("chat");
-    const input = document.getElementById("question");
-    const statusText = document.getElementById("status");
+<footer>
+ <div class="toolbar">
+  <button onclick="clearChat()">＋ New conversation</button>
+  <button onclick="speakLast()">🔊 Read last response</button>
+ </div>
+</footer>
 
-    function addMessage(text, type) {
-      const message = document.createElement("div");
-      message.className = "message " + type;
-      message.textContent = text;
-      chat.appendChild(message);
-      const saved = JSON.parse(localStorage.getItem("sarvagyaMessages") || "[]");
-saved.push({ text: text, type: type });
-localStorage.setItem("sarvagyaMessages", JSON.stringify(saved));
-      chat.scrollTop = chat.scrollHeight;
-      return message;
-    }
+<script>
+/* =====================================
+   SARVAGYA AI CONFIGURATION
+   Add your secure backend URL here
+   only after the backend is deployed.
+===================================== */
 
-    function sendMessage() {
-      const question = input.value.trim();
-      if (!question) return;
+const API_URL = "";
 
-      addMessage(question, "user");
-      input.value = "";
+const STORAGE_KEY = "sarvagya_v2_messages";
 
-      const answer =
-        "I received your message! My secure AI brain has not been connected yet. That will be our next major step.";
+const chat = document.getElementById("chat");
+const input = document.getElementById("input");
+const send = document.getElementById("send");
+const typing = document.getElementById("typing");
+const welcome = document.getElementById("welcome");
+const status = document.getElementById("status");
 
-      addMessage(answer, "ai");
-    }
+let messages = [];
+let lastResponse = "";
 
-    input.addEventListener("keydown", function(event) {
-      if (event.key === "Enter") sendMessage();
-    });
+function saveMemory(){
+ try{
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(messages));
+ }catch(error){
+  console.error("Memory saving failed:",error);
+ }
+}
 
-    function startVoice() {
-      const SpeechRecognition =
-        window.SpeechRecognition ||
-        window.webkitSpeechRecognition;
+function addMessage(text,type,save=true){
+ const item={text,type};
+ messages.push(item);
 
-      if (!SpeechRecognition) {
-        statusText.textContent =
-          "Voice recognition is not supported in this browser.";
-        return;
-      }
+ const row=document.createElement("div");
+ row.className="message "+type;
 
-      const recognition = new SpeechRecognition();
-      recognition.lang = "en-IN";
-      recognition.onstart = () => {
-        statusText.textContent = "Listening...";
-      };
-      recognition.onresult = (event) => {
-        input.value = event.results[0][0].transcript;
-        statusText.textContent = "Voice captured. Tap Send.";
-      };
-      recognition.onerror = () => {
-        statusText.textContent = "Voice input could not start.";
-      };
-      recognition.start();
-    }
-  </script>
+ const avatar=document.createElement("div");
+ avatar.className="avatar";
+ avatar.textContent=type==="user"?"T":"स";
+
+ const bubble=document.createElement("div");
+ bubble.className="bubble";
+ bubble.textContent=text;
+
+ row.appendChild(avatar);
+ row.appendChild(bubble);
+ chat.appendChild(row);
+
+ chat.scrollTop=chat.scrollHeight;
+ welcome.style.display="none";
+
+ if(save)saveMemory();
+ return row;
+}
+
+function restoreMemory(){
+ try{
+  const stored=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
+
+  if(!Array.isArray(stored))return;
+
+  messages=stored.filter(m=>
+   m && typeof m.text==="string" &&
+   ["user","assistant"].includes(m.type)
+  );
+
+  messages.forEach(m=>{
+   const row=document.createElement("div");
+   row.className="message "+m.type;
+
+   const avatar=document.createElement("div");
+   avatar.className="avatar";
+   avatar.textContent=m.type==="user"?"T":"स";
+
+   const bubble=document.createElement("div");
+   bubble.className="bubble";
+   bubble.textContent=m.text;
+
+   row.append(avatar,bubble);
+   chat.appendChild(row);
+
+   if(m.type==="assistant")lastResponse=m.text;
+  });
+
+  if(messages.length){
+   welcome.style.display="none";
+  }
+ }catch(error){
+  console.error("Memory restoration failed:",error);
+ }
+}
+
+async function sendMessage(){
+ const text=input.value.trim();
+ if(!text)return;
+
+ addMessage(text,"user");
+ input.value="";
+ input.style.height="auto";
+
+ if(!API_URL){
+  const message=
+   "Your message has been saved successfully.\n\n"+
+   "However, my AI brain is not connected yet. "+
+   "The secure backend must be configured before I can "+
+   "generate intelligent answers or research the internet.";
+
+  lastResponse=message;
+  addMessage(message,"assistant");
+  return;
+ }
+
+ send.disabled=true;
+ typing.hidden=false;
+
+ try{
+  const response=await fetch(API_URL,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    message:text,
+    history:messages.slice(-20)
+   })
+  });
+
+  if(!response.ok){
+   throw new Error("Backend returned HTTP "+response.status);
+  }
+
+  const data=await response.json();
+
+  if(typeof data.reply!=="string"){
+   throw new Error("Invalid AI response");
+  }
+
+  lastResponse=data.reply;
+  addMessage(data.reply,"assistant");
+
+ }catch(error){
+  console.error(error);
+  addMessage(
+   "I couldn't connect to my AI backend. Please check the backend configuration.",
+   "assistant"
+  );
+ }finally{
+  send.disabled=false;
+  typing.hidden=true;
+ }
+}
+
+function suggest(text){
+ input.value=text;
+ sendMessage();
+}
+
+function clearChat(){
+ if(!confirm("Start a new conversation?"))return;
+
+ messages=[];
+ lastResponse="";
+ localStorage.removeItem(STORAGE_KEY);
+ chat.innerHTML="";
+ welcome.style.display="block";
+}
+
+function speakLast(){
+ if(!lastResponse)return;
+
+ if(!("speechSynthesis" in window)){
+  alert("Speech output is not supported by this browser.");
+  return;
+ }
+
+ speechSynthesis.cancel();
+
+ const speech=new SpeechSynthesisUtterance(lastResponse);
+ speech.lang="en-IN";
+ speech.rate=1;
+ speechSynthesis.speak(speech);
+}
+
+send.addEventListener("click",sendMessage);
+
+input.addEventListener("keydown",event=>{
+ if(event.key==="Enter"&&!event.shiftKey){
+  event.preventDefault();
+  sendMessage();
+ }
+});
+
+input.addEventListener("input",()=>{
+ input.style.height="auto";
+ input.style.height=Math.min(input.scrollHeight,120)+"px";
+});
+
+const mic=document.getElementById("mic");
+
+const SpeechRecognition=
+ window.SpeechRecognition||window.webkitSpeechRecognition;
+
+if(SpeechRecognition){
+ const recognition=new SpeechRecognition();
+ recognition.lang="en-IN";
+ recognition.continuous=false;
+ recognition.interimResults=false;
+
+ mic.addEventListener("click",()=>{
+  try{
+   recognition.start();
+   mic.textContent="🔴";
+  }catch(error){
+   console.log(error);
+  }
+ });
+
+ recognition.onresult=event=>{
+  input.value+=event.results[0][0].transcript;
+  mic.textContent="🎙";
+ };
+
+ recognition.onerror=()=>{
+  mic.textContent="🎙";
+ };
+
+ recognition.onend=()=>{
+  mic.textContent="🎙";
+ };
+}else{
+ mic.disabled=true;
+ mic.title="Speech recognition is not supported";
+}
+
+restoreMemory();
+</script>
+
 </body>
 </html>
