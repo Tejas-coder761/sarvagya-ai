@@ -236,7 +236,62 @@ function restoreMemory(){
 async function sendMessage(){
  const text=input.value.trim();
  if(!text)return;
+ addMessage(text, "user");
+  input.value = "";
+  input.style.height = "auto";
 
+  if(!API_URL){
+    const message =
+      "Your message has been saved successfully.\n\n" +
+      "However, my AI brain is not connected yet. " +
+      "The secure backend must be configured before I can " +
+      "generate intelligent answers or research the internet.";
+
+    lastResponse = message;
+    addMessage(message, "assistant");
+    return;
+  }
+
+  send.disabled = true;
+  typing.hidden = false;
+
+  try{
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        message: text,
+        history: messages.slice(-20)
+      })
+    });const data = await response.json();
+
+    if(!response.ok){
+      throw new Error(
+        data.error || "HTTP Error: " + response.status
+      );
+    }
+
+    if(typeof data.reply !== "string"){
+      throw new Error("Invalid AI response from backend");
+    }
+
+    lastResponse = data.reply;
+    addMessage(data.reply, "assistant");
+
+  }catch(error){
+    console.error(error);
+
+    addMessage(
+      "SARVAGYA ERROR: " + error.message,
+      "assistant"
+    );
+
+  }finally{
+    send.disabled = false;
+    typing.hidden = true;
+  }
  addMessage(text,"user");
  input.value="";
  input.style.height="auto";
