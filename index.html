@@ -266,8 +266,22 @@ async function sendMessage(){
    })
   });
 
-  if(!response.ok){
-   throw new Error("Backend returned HTTP "+response.status);
+  const data = await response.json();
+
+if (!response.ok) {
+  throw new Error(
+    data.error || "HTTP Error: " + response.status
+  );
+}
+
+if (typeof data.reply !== "string") {
+  throw new Error(
+    data.error || "Invalid AI response from backend"
+  );
+}
+
+lastResponse = data.reply;
+addMessage(data.reply, "assistant");
   }
 
   const data=await response.json();
@@ -281,10 +295,15 @@ async function sendMessage(){
 
  }catch(error){
   console.error(error);
+
   addMessage(
-   "I couldn't connect to my AI backend. Please check the backend configuration.",
-   "assistant"
+    "SARVAGYA ERROR: " + error.message,
+    "assistant"
   );
+}finally{
+  send.disabled=false;
+  typing.hidden=true;
+}
  }finally{
   send.disabled=false;
   typing.hidden=true;
